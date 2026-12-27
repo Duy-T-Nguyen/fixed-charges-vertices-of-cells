@@ -1,0 +1,24 @@
+Ex 3.1: det -2 points 11 optima [(2, 2), (2, 3)] value -4 corner ['5/2', '5/2'] tight rows [[False, True], [True, False]] basic [False, False]
+   vertices of Pi [('0', '0'), ('0', '4'), ('1', '4'), ('5/2', '5/2')]
+Ex 3.3: det 2 optima [(3, 3, 3)] two best values [-21, -20] corner ['5/2', '7/2', '7/2'] -lambda A ['-3', '-2', '-2'] slacks at (3,3,3) [0, 1, 0]
+   charges with |s1|+|s2|+|s3|<1 that change the optimum: 0
+Prop 3.4, last paragraph: checked for Delta = 1..8
+A=(2), c>=0, every s: True
+examples
+Ex 5.2: minors [1, 2, -1] points [((2, 1, 1), 3), ((3, 3, 0), 6)] basic [False, True]
+   ends of the segment on the line, x3 = 0 and x2 = 0: {('3/2', '0', '3/2'), ('3', '3', '0')}
+Fig 4 c3<c1+2c2 tile: (corner, area) {(1, 2): ([1, 2], 1), (1, 3): ([0, 0], 2), (2, 3): ([0, 0], 1)} sum of areas 4
+Fig 4 c3>c1+2c2 tile: (corner, area) {(1, 2): ([0, 0], 1), (1, 3): ([0, 1], 2), (2, 3): ([1, 0], 1)} sum of areas 4
+   circled (1, 1) in the grey tile with coordinates ['1/2', '1/2']
+   circled (1, 2) in the grey tile with coordinates ['1/2', '1/2']
+Ex 6.3: [(-8, (1, 1, 1, 1)), (-6, (0, 2, 2, 0)), (-6, (2, 0, 0, 2))]
+Ex 6.5: [(-10, (2, 1, 1)), (-8, (2, 0, 2)), (-8, (2, 2, 0)), (-8, (3, 0, 1)), (-8, (3, 1, 0)), (-6, (4, 0, 0))] best classical -8 unique optimum classical False
+Intro: x in 0..5, s=-3, c=1: [(0, 0), (1, -2), (2, -1), (3, 0), (4, 1), (5, 2)]
+examples
+c=(-2,1): optima [(2, 2)] basic [False]
+2x<=5, -2x<=-3, u=4: points [(2,)] basic [False]
+2x<=1, x<=5: points [(0,)] basic [True]
+ex44
+  cost vectors: 81
+  in cone(A) != (c1 <= -|c2|): 0
+  property != (c1 >= -|c2|): 0
