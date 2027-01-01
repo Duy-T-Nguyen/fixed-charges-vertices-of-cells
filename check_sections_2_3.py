@@ -177,8 +177,8 @@ elif part == "theorems":
         X = feasible(A, b, u)
         O = optima(X, s, c)
         ok = any(basic_def(x, A, b, u, s) for x in O)
-        st["Thm 1.2 (i)=>(ii): TU instances"] += (tu := is_TU(A))
-        st["Thm 1.2 (i)=>(ii): violations"] += tu and not ok
+        st["Thm 1.3 (i)=>(ii): TU instances"] += (tu := is_TU(A))
+        st["Thm 1.3 (i)=>(ii): violations"] += tu and not ok
         xs = O[0]
         S = {j for j in range(n) if xs[j]}
         K = {j for j in S if s[j] < 0}
@@ -214,14 +214,14 @@ elif part == "theorems":
             x
         ) in (
             O
-        ):  # Proposition 3.4: rows of the equations of Definition 1.1 whose sides differ by at most Delta-1
+        ):  # Proposition 3.3: rows of the equations of Definition 1.1 whose sides differ by at most Delta-1
             eq = [r for r, bi in zip(A, b) if bi - dot(r, x) <= D - 1]
             for j in range(n):
                 if x[j] <= D - 1 or u[j] - x[j] <= D - 1 or (s[j] < 0 and abs(x[j] - 1) <= D - 1):
                     eq.append(unit(j, n))
             sm.append((rank(eq) if eq else 0) == n and sum(D < x[j] < u[j] - D + 1 for j in range(n)) <= m)
-        st["Prop 3.4: instances"] += 1
-        st["Prop 3.4: violations (both claims at one optimal solution)"] += not any(sm)
+        st["Prop 3.3: instances"] += 1
+        st["Prop 3.3: violations (both claims at one optimal solution)"] += not any(sm)
 elif part == "remark":
     while on():  # Remark 2.3: levels {0} u {l_j,...,u_j}
         n, m, A, _, u = data(3, random.choice([1, 1, 2]), 6)
@@ -260,7 +260,7 @@ elif part == "remark":
 elif part == "necessity":
     while (
         on()
-    ):  # Remark 2.3, (iii) => (i) with lower bounds l_j: Lemma 3.2 with w+t >= max l_j + 1 on W; feasible levels {0} u {l_j,...,u_j}
+    ):  # Remark 2.3, (iii) => (i) with lower bounds l_j: Lemma 3.1 with w+t >= max l_j + 1 on W; feasible levels {0} u {l_j,...,u_j}
         n = random.randint(1, 3)
         m = random.randint(1, 3)
         A = [
@@ -319,7 +319,7 @@ elif part == "examples":
     X = feasible(E, [5, 0], [4, 4])
     O = optima(X, [0, 0], [-2, 0])
     print(
-        "Ex 3.1: det",
+        "Ex 1.2: det",
         det(E),
         "points",
         len(X),
@@ -341,7 +341,7 @@ elif part == "examples":
     X = feasible(C, [6, 7, 6], [5] * 3)
     v = sorted({Phi(x, [0] * 3, [-3, -2, -2]) for x in X})
     print(
-        "Ex 3.3: det",
+        "Ex 3.2: det",
         det(C),
         "optima",
         optima(X, [0] * 3, [-3, -2, -2]),
@@ -364,7 +364,7 @@ elif part == "examples":
         O = optima([(x,) for x in range(2 * D + 3) if D * x <= D * D + 2 * D - 1], [0], [-1])
         x = O[0][0]
         assert x == D + 1 and D * D + 2 * D - 1 - D * x == D - 1 and min(x, abs(x - 1), 2 * D + 2 - x) >= D
-    print("Prop 3.4, last paragraph: checked for Delta = 1..8")
+    print("Prop 3.3, last paragraph: checked for Delta = 1..8")
     print(
         "A=(2), c>=0, every s:",
         all(

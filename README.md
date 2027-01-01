@@ -9,8 +9,8 @@ enumerating the feasible points.
 | file | what it checks |
 |---|---|
 | `core.py` | determinants, ranks, linear systems, feasible points and optimal solutions |
-| `check_sections_2_3.py` | Lemma 2.1, Theorem 2.2 and the shift (2.2), Remark 2.3, Lemma 3.2 with its construction, Theorem 1.2, Proposition 3.4, Examples 3.1 and 3.3 |
-| `check_sections_4_7.py` | Theorem 4.1, Corollaries 4.2 and 4.3, Example 4.4, Theorem 5.1 with its construction, Example 5.2, Proposition 5.3, Figure 4, Propositions 6.2 and 6.4, Examples 6.3 and 6.5, Proposition 7.1 |
+| `check_sections_2_3.py` | Lemma 2.1, Theorem 2.2 and the shift (2.2), Remark 2.3, Lemma 3.1 with its construction, Theorem 1.3, Proposition 3.3, Examples 1.2 and 3.2 |
+| `check_sections_4_7.py` | Theorem 4.1, Corollaries 4.2 and 4.3, Example 4.4, Theorem 5.1 with its construction, Example 5.2, Proposition 5.3 and the example after it, Figure 4, Propositions 6.2 and 6.4, Examples 6.3 and 6.5, Proposition 7.1 |
 | `expected_examples.txt` | the output for the examples, whose numbers are those printed in the paper |
 
 The instances are small (mostly at most three activities and three constraints) and random with fixed seeds, so the output

@@ -62,7 +62,7 @@ def rs(n):
 
 
 def corner(A, R, T, lam, s, c):
-    """the instance of Lemma 3.2 (text of Section 3): returns b, u"""
+    """the instance of Lemma 3.1 (text of Section 3): returns b, u"""
     B = sub(A, R, T)
     k = len(T)
     i = next(i for i in range(k) if any(q.denominator != 1 for q in solve(B, unit(i, k))))
@@ -412,7 +412,7 @@ elif part == "examples":
         for x in [(F(3), F(3), F(0)), (F(3, 2), F(0), F(3, 2))]
         if all(dot(r, x) == 3 for r in A2)
     }
-    print("   ends of the segment on the line, x3 = 0 and x2 = 0:", V)
+    print("   ends of the segment on the line, x3 = 0 and x2 = 0:", sorted(V))
     for lab, cc in (("c3<c1+2c2", (1, 1, 2)), ("c3>c1+2c2", (1, 1, 4))):  # Figure 4
         tiles = {}
         for T in combinations(range(3), 2):
@@ -455,6 +455,18 @@ elif part == "examples":
         classical(val[0][1]),
     )
     print("Intro: x in 0..5, s=-3, c=1:", [(x, 0 if x == 0 else x - 3) for x in range(6)])
+    # Section 5, after Proposition 5.3: x1+2x2=b2 with c=(100,0), for prescribed charges and without charges
+    for s in ([-10, -10], [0, 0]):
+        none, count = [], 0
+        for u in product(range(9), repeat=2):
+            for q in range(25):
+                X = pts([], [], u, [[1, 2]], [q])
+                if X:
+                    count += 1
+                    if not any(is_basic(x, [], [], u, s, [[1, 2]]) for x in optima(X, s, [100, 0])):
+                        none.append((u, q))
+        print("Sec 5, x1+2x2=b2: charges", s, "instances", count, "without a basic optimal solution", len(none),
+              "u=(2,2), b2=3 among them", ((2, 2), 3) in none)
 elif part == "structure":
     while on():
         S, K = random.randint(2, 3), 2
